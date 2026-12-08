@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f1">
-<title>今天也不想上班 V3.1 · 公司特色篇</title>
+<title>今天也不想上班 V4 · 连续剧版</title>
 <style>* {
   box-sizing: border-box;
 }
@@ -1686,6 +1686,55 @@ kbd {
     animation: none;
   }
 }
+
+/* Incoming chat stays within the phone and leaves the boss key accessible. */
+#chat-banner:not([hidden]) {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 9px;
+  position: absolute; top: 44px; left: 10px; right: 10px; z-index: 8;
+  padding: 12px 14px; border: 1px solid #b9c8b8; border-radius: 12px;
+  text-align: left; background: #f9fbf7; color: #23362b;
+  box-shadow: 0 5px 18px #172e232e; animation: chat-arrives .18s ease-out;
+}
+#chat-banner b { font-size: 13px; }
+#chat-banner span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+@keyframes chat-arrives { from { opacity: 0; transform: translateY(-9px); } }
+.quick-tools { flex: none; display: flex; align-items: center; gap: 5px; min-height: 32px; padding: 2px 10px; background: #f0f3eb; }
+.quick-tools > * { font-family: inherit; font-size: 11px; line-height: 1.2; font-weight: 600; border: 1px solid #c7d1c3; border-radius: 12px; padding: 4px 7px; color: #405745; background: #fdfef8; white-space: nowrap; }
+.quick-tools button:disabled { opacity: .57; }
+.quick-tools .charged { color: #633a13; background: #ffe1a0; border-color: #be8938; }
+.phone:has(.quick-tools) #fuse { display: none; }
+.elevator-game, .photo-game { display: grid; gap: 8px; }
+.doors { position: relative; overflow: hidden; height: 74px; display: grid; place-items: center; border-radius: 8px; background: #473b35; color: #fff2bc; font-size: 13px; font-weight: 700; }
+.doors::before, .doors::after { content: ''; position: absolute; inset-block: 0; width: calc(14% + var(--closed) * 36%); background: linear-gradient(100deg,#83969b,#dce3e2 65%,#97a4a7); transition: width 90ms; }
+.doors::before { left: 0; border-right: 2px solid #465755; }
+.doors::after { right: 0; border-left: 2px solid #465755; }
+.door-button { min-height: 44px; touch-action: manipulation; }
+.group-photo { height: clamp(92px, 15dvh, 135px); position: relative; overflow: hidden; background: linear-gradient(#badce3 0 39%,#92aa79 40% 58%,#d0c4a6 60%); border: 2px solid #fff; border-radius: 7px; isolation: isolate; }
+.group-photo::before { content: ''; position: absolute; inset: 43% 4% 16%; background: radial-gradient(ellipse at 50% 33%,#605c51 0 17%,transparent 19%),radial-gradient(ellipse at 50% 100%,#647a73 0 40%,transparent 42%); background-size: 14% 100%; opacity: .75; pointer-events: none; }
+.group-photo .back-row, .group-photo .front-row { position: absolute; display: grid; place-content: center; justify-items: center; border-radius: 8px; font-size: 11px; font-weight: 700; padding: 2px; }
+.group-photo .back-row { left: 4%; top: 22%; width: 32%; height: 37%; color: #eff7e7; background: #546d51; border: 1px dashed #dce8cf; }
+.group-photo .front-row { left: 45%; bottom: 4%; width: 31%; height: 54%; color: #223b34; background: #f1ebd9; }
+.photo-manager { width: 30px; height: 30px; border-radius: 50%; }
+.sticker-tray { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; }
+.sticker-tray small { color: var(--muted); }
+.photo-game > b { font-size: 13px; }
+.sticker-tray .primary { width: auto; padding: 7px 15px; }
+.photo-sticker, .sticker-ghost { width: 34px; height: 34px; border: 2px solid #fff; border-radius: 50%; padding: 0; background: #c8dcc3; touch-action: none; }
+.sticker-image { width: 100%; height: 100%; border-radius: inherit; pointer-events: none; }
+.photo-sticker.placed, .sticker-ghost { position: absolute; transform: translate(-50%,-50%); }
+.sticker-ghost { position: fixed; pointer-events: none; z-index: 35; }
+.photo-sent { width: min(195px, 100%); margin-bottom: 6px; }
+[data-choice].wild { position: relative; touch-action: pan-y; user-select: none; -webkit-touch-callout: none; overflow: hidden; }
+[data-choice].charging::after { content: attr(data-charge-label); position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 800; background: linear-gradient(to right,#b84435 50%,#78372c 50%); background-size: 200% 100%; animation: fill-charge 1s linear forwards; }
+@keyframes fill-charge { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+.phone.charging-phone::after { box-shadow: inset 0 0 32px #c8483755; }
+.phone.charge-peak::after { box-shadow: inset 0 0 44px #c8483785; }
+@media (prefers-reduced-motion: no-preference) {
+  .charging-phone { animation: charge-rumble .20s ease-in-out infinite alternate; }
+  .charge-peak { animation-duration: 75ms; }
+  @keyframes charge-rumble { from { transform: translateX(-1px); } to { transform: translateX(1px); } }
+}
+@media (prefers-reduced-motion: reduce) { #chat-banner:not([hidden]) { animation: none; } }
 </style>
 
 
@@ -1700,7 +1749,7 @@ kbd {
 </aside>
 <section class="phone" aria-label="工作消息游戏">
 <header id="system"></header><div id="meters"></div><div id="resources"></div><div id="fuse" hidden>🔥 疯批时刻 · 下一次发疯不扣到开除线</div><div id="dualclock" hidden></div>
-<div id="flare" role="status" aria-live="polite"></div><section id="screen"></section>
+<button id="chat-banner" aria-live="polite" hidden></button><div id="flare" role="status" aria-live="polite"></div><section id="screen"></section>
 <nav id="tabs" aria-label="主导航"></nav>
 </section>
 <aside class="right-rail"><div class="schedule"><div class="clip" aria-hidden="true"></div><h2>本周排班</h2><ol id="deskweek"></ol></div>
@@ -1768,7 +1817,63 @@ const WORK = {
     '第二周 · 周四',
     '第二周 · 周五',
   ],
-  afternoons: { 1: 'dressAlert', 7: 'fireDrill' },
+  afternoons: { 1: 'dressAlert', 6: 'fireDrill' },
+  boxDays: [0, 2, 4, 7],
+  reviewTip: '先跟你说个刚从茶水间偷听到的绝密消息——两周后季度评审，大老板要从咱们业务支持部 4 个人（你、我、老张、莉莉）里末位淘汰 1 个，同时提拔 1 个核心骨干！ 老张这两天已经开始疯狂演戏了，咱俩可得抱紧团！',
+  sceneNames: {
+    attendance: '前台的签到记录', bagCheck: '主管拍了拍你的包', delivery: '外卖送错了',
+    waiting: '主管还在排咖啡', ceoLunch: '隔壁桌是刘总', bathroom: '他就在厕所门口',
+    emptyChair: '空工位有人拍照', draftReceipt: '草稿箱有人在线', viral: '推文爆了',
+    handover: '谁来接最后一稿', walkout: '五点五十五分下班', field: '投屏没关',
+    dressToilet: '厕所隔间的暗号', dressElevator: '电梯门在七楼开了', dressDesk: '单反对准了工位', dressJacket: '西装底下的洞洞鞋',
+    drillRollcall: '合影里少了一个人', drillHero: '官微找上门', drillStretcher: '担架抬到了广场',
+    followup: '主管追问', wrongChat: '发错群了', client: '甲方也没下班', verdict: '评审签字',
+  },
+  morningBridge: {
+    1: [
+      { when: { flag: 'standup' }, text: '哈哈哈哈早！！你猜我刚才电梯里看见谁了？王主管今天居然戴了顶鸭舌帽来上班，死活不敢摘！！对了中午吃饭小心点他怨气重着呢。' },
+      { when: { flag: 'framedZhang' }, text: '早！听说老张昨天被主管训了半小时，今早瞪了你工位三眼，最近小心他背后使绊子！' },
+      { when: { flag: 'calledInSick' }, text: '早啊“肠胃炎战士”，前台小美还在夸你昨天那杯杨枝甘露好喝呢😂 今天老实点别再被抓现行了。' },
+      { text: '早！淘汰评审倒计时第 9 天，听说老张今早七点半就来工位摆拍发朋友圈了，卷死算了！' },
+    ],
+    2: [
+      { when: { flag: 'dressFugitive' }, text: '大事不好！！我刚打听到了——昨天下午是老张偷偷给行政发邮件举报咱们组穿洞洞鞋的，就想害你扣绩效垫底！而且全楼现在都在传你 7 楼百米冲刺的监控图……卧槽糟糕我睡过头了还在滴滴上！！' },
+      { when: { flag: 'crocsHero' }, text: '早啊总司令！！昨天老张本来想举报你穿洞洞鞋阴你一把，结果被你反手把全公司正装规定都掀了，他今早脸绿得跟抹茶一样！！坏了别聊了我堵高架桥上了！！' },
+      { text: '气死我了！我刚听说昨天是老张偷偷向行政打小报告查咱们正装的！咱俩一定要撑住——卧槽救命我闹钟没响现在还在滴滴上！！' },
+    ],
+    3: [
+      { when: { flag: 'betrayedXiaoque' }, room: 'group', type: 'system', text: '小缺进门目不斜视坐回工位，甚至把你俩桌子中间的挡板往高拉了十厘米。' },
+      { when: { flag: 'incitedSkip' }, text: '哈哈哈哈昨天老张莉莉手滑扣 1 又狂撤回的事全公司传遍了！主管今天估计要拿公众号考核来立威，千万长个心眼！' },
+      { when: { flag: 'coveredXiaoque' }, text: '早！多亏你昨天救我狗命，今天下午奶茶管够！对了听说主管最近拿“不鼓励加班”钓鱼，你收到他消息先别急着信！' },
+      { text: '昨天点名那张表还在群里挂着呢。主管刚问谁有公众号后台权限，今天怕是轮到你了。' },
+    ],
+    4: [
+      { when: { flag: 'viralPost' }, text: '恭喜咱部门新晋 10 万+ 顶流！！今早大老板在群里又转发了你那篇推文，老张在工位上鼠标都快捏碎了，我赌五毛他下周肯定要搞幺蛾子抢你功劳！' },
+      { text: '终于周五了！！熬完今天发补贴，不过看主管今天脸色，那份汇报稿肯定又要妖蛾子……' },
+    ],
+    5: [
+      { when: { flag: 'flippedTableW1' }, text: '早啊掀桌战神！！王主管今早居然真掏钱给全组点了星巴克，现在全组都叫你“工位嘴替”！不过刚才我看见老张鬼鬼祟祟拷走了你的周报底稿……' },
+      { text: '第二周开始，离 4 选 1 最终评审只剩 5 天！坏了，大群里老张刚才发了份汇报，看着怎么像你上周熬夜写的底稿？！' },
+    ],
+    6: [
+      { when: { flag: 'humiliatedZhang' }, text: '哈哈哈哈老张昨天在大群念完 No-Money KPI 之后直接气得请了半天假，听说他私下找隔壁运营阿凯串通好了，今天肯定要给你疯狂甩锅！' },
+      { text: '昨天跟老张彻底撕破脸了，今天小心隔壁部门和主管前后夹击查岗！' },
+    ],
+    7: [
+      { when: { flag: 'drillActor' }, text: '早啊“消防年度最佳男主角”！！你昨天躺担架向 500 人挥手的视频在公司内网播放破三千了！行政今天又发了周六爬山通知，快看群！' },
+      { when: { flag: 'caught' }, text: '昨天口径穿帮主管脸色难看死了，今天行政发团建通知，估计主管要拿这个试探你态度了。' },
+      { text: '熬过昨天双窗轰炸和消防演习，离周五只剩最后三天了！快看大群，行政又在整周六“自愿”爬山的活了。' },
+    ],
+    8: [
+      { when: { flag: 'cancelledOuting' }, text: '谢谢哥送全组每人 100 块京东卡！！现在全公司都知道咱们组出了个惹不起的狠人。明天就要终审了，王主管今晚八成要拉你进重点项目群画最后一块大饼！' },
+      { text: '明天就是最终评审日了！刚才大老板在走廊跟王主管聊了半小时，今晚最后这一关稳住就是胜利！' },
+    ],
+    9: [
+      { when: { min: { fear: 3 } }, text: '终审日到了！！王主管今早泡枸杞手都在抖，感觉待会儿在 3 号会议室不是他审你，是你审他😂' },
+      { when: { min: { offer: 75 } }, text: '终审日到了！听说你面试快拿终面 Offer 了？要是今天谈崩了直接辞职信拍他脸上，帅爆！' },
+      { text: '最后一天！两周来的盟友、仇家、大老板印象全看今天下午 3 号会议室一战了，冲！' },
+    ],
+  },
   badges: {
     dressFugitive: '🏃 7 楼洞洞鞋通缉犯',
     crocsHero: '🩴 洞洞鞋解放军总司令',
@@ -1992,6 +2097,12 @@ const WORK = {
       choices: [
         {
           id: 'fugitive',
+          gesture: 'elevator',
+          miss: {
+            sendText: '门被行政组长一把扒开。相机咔嚓一声，你和没按下去的关门键一起上了公示栏。',
+            effects: { money: -150, mad: 40, boss: -15 },
+            replies: [{ room: 'xiaoque', text: '手速太慢了哥，门缝里那张惊恐大头照已经被做成部门表情包了哈哈哈哈！' }],
+          },
           label: '疯狂狂按关门键 · 畏罪潜逃！',
           osText: '只要抓不到我的正脸，公示的就是个传说！跑！！',
           sendText:
@@ -1999,7 +2110,6 @@ const WORK = {
           effects: {
             fish: 25,
             mad: -20,
-            boss: -15,
             flags: ['dressFugitive'],
           },
           replies: [
@@ -2248,9 +2358,9 @@ const WORK = {
       follow: 'close',
     },
     fireDrill: {
-      day: 7,
+      day: 6,
       room: 'xiaoque',
-      time: '14:30',
+      time: '16:00',
       activity: true,
       act: 1,
       prompt: '全楼消防警报拉响，物业例行演习至少折腾一小时，楼道已经乱成一锅粥！',
@@ -2315,9 +2425,9 @@ const WORK = {
       title: '消防演习大疏散 · 趁乱摸鱼',
     },
     drillRollcall: {
-      day: 7,
+      day: 6,
       room: 'group',
-      time: '14:52',
+      time: '16:22',
       activity: true,
       act: 2,
       prompt: '主管在合照里找你。怎么回？',
@@ -2344,14 +2454,23 @@ const WORK = {
       choices: [
         {
           id: 'photoshop',
+          gesture: 'photo',
+          miss: {
+            sendText: '合照发进大群。你贴上去的脑袋比第一排还大，群里已经有人在截图。',
+            effects: { mad: -30, boss: -15, fear: 1 },
+            lie: null,
+            replies: [
+              { room: 'group', speaker: '莉莉', text: '哈哈哈哈你怎么飞在王主管头顶上啊？！', delay: 240 },
+              { room: 'group', speaker: '老张', text: '这 P 图技术像拿脚抠的😂', delay: 240 },
+            ],
+          },
           label: '2 分钟灵魂 P 图把自己 P 进大合照 · 记入防穿帮本',
           osText: '手机抠图软件启动！只要像素够糊，主管绝对看不出破绽！',
           sendText:
             '主管冤枉啊！我就在您左后方第三排角落呢，逆光把我都晒黑了您没认出来！（附：粗糙 P 进角落的自拍合照）',
           effects: {
-            fish: 25,
-            boss: 8,
-            mad: -15,
+            fish: 30,
+            boss: 10,
           },
           replies: [
             {
@@ -2434,9 +2553,9 @@ const WORK = {
       follow: 'close',
     },
     drillHero: {
-      day: 7,
+      day: 6,
       room: 'group',
-      time: '15:10',
+      time: '16:40',
       activity: true,
       act: 2,
       prompt: '重点项目就要落你头上了。',
@@ -2504,9 +2623,9 @@ const WORK = {
       follow: 'close',
     },
     drillStretcher: {
-      day: 7,
+      day: 6,
       room: 'group',
-      time: '15:05',
+      time: '16:35',
       activity: true,
       act: 2,
       prompt: '五百个人都在看，担架上的你决定怎么谢幕？',
@@ -3574,6 +3693,7 @@ const WORK = {
         },
       ],
       messages: [
+        { room: 'group', type: 'system', when: { flag: 'viralPost' }, text: '上周爆火的那篇推文也进了评审材料。你打开老张发的附件，封面上的项目负责人只剩他一个。' },
         {
           room: 'group',
           text: '@王主管 上周业务数据闭环和公众号改版我整理好汇报给大老板了，大家都很配合，核心方案已经过审啦🌹',
@@ -3866,6 +3986,7 @@ const WORK = {
         },
       ],
       messages: [
+        { room: 'boss', speaker: '王主管', text: '明天四个人的评审表就要签了。今晚这个客户你能接下来，我在会上也好替你说句话。' },
         {
           room: 'temp',
           text: '王主管 邀请你加入了群聊“VIP客户紧急交付救火群（12）”',
@@ -3994,6 +4115,7 @@ const WORK = {
           sendText:
             '主管您说这个吗？（抽出一角）我刚看见老张鬼鬼祟祟塞我桌上的，说让我帮他销毁，吓我一跳！',
           effects: {
+            flags: ['framedZhang'],
             boss: 15,
             fish: 15,
             trust: 2,
@@ -4033,6 +4155,7 @@ const WORK = {
           sendText:
             '（掏出笔记大声念）“王主管头顶反光像卤蛋”——呃，这是个脱口秀段子！我面试时写的。咱们年会还收节目吗？',
           effects: {
+            flags: ['standup'],
             mad: -40,
             fear: 1,
             fish: 25,
@@ -4303,6 +4426,7 @@ const WORK = {
           sendText:
             '摊牌了主管！小缺没在厕所，他在高架桥上堵着呢！顺便做个匿名调研：今天天气这么好，群里其实根本不想上班、想现在一起翘班去公园喂鸽子的扣 1！',
           effects: {
+            flags: ['incitedSkip'],
             mad: -50,
             fear: 1,
             fish: 40,
@@ -4948,7 +5072,7 @@ const WORK = {
         },
         {
           room: 'group',
-          text: '那是你熬夜时随手起的名字。老张的私聊弹在了投影上。',
+          text: '那列是你留在底稿里的记号，真做过表的人才知道它怎么算。老张的私聊弹在了投影上。',
           type: 'system',
         },
         {
@@ -4982,6 +5106,7 @@ const WORK = {
           osText: '喂他一个假答案',
           sendText: '那是 No-Money 没钱系数，意思是公司给的预算太抠了，你照直说大老板喜欢真话！',
           effects: {
+            flags: ['humiliatedZhang'],
             mad: -40,
             fish: 35,
             fear: 1,
@@ -5135,6 +5260,7 @@ const WORK = {
           sendText:
             '既然撤不回了那我就敞开了说：周六爬山不给双倍工资纯属耍流氓！同意的各位默默给我点个赞，咱们用脚投票！',
           effects: {
+            flags: ['cancelledOuting'],
             money: 100,
             mad: -50,
             fear: 2,
@@ -5254,7 +5380,7 @@ const WORK = {
       messages: [
         {
           room: 'group',
-          text: '面谈记录投到了部门大群。十八个人都看着最后一栏。',
+          text: '会议室投屏上是两周前那四个名字。王主管把老张的汇报、小缺的考勤和你的工作记录摊开，莉莉在群里贴了原始时间戳。最后一栏等你签字。',
           type: 'system',
         },
         {
@@ -7345,6 +7471,8 @@ if (typeof document !== 'undefined')
     }
     function finish(id) {
       if (!ongoing()) return;
+      clearBanner();
+      s.gesture = null;
       s.deadline = 0;
       s.queue = [];
       clearTimeout(timer);
@@ -7374,11 +7502,11 @@ if (typeof document !== 'undefined')
       s.readRoomId = room || node().room;
       s.deadline = 0;
       s.next = ending ? 'end:' + ending : 'followup';
-      s.phase = ending ? 'ready' : 'twist';
-      s.twistDue = Date.now() + 1500;
+      s.phase = 'ready';
     }
     function fresh(mode = null) {
       clearTimeout(timer);
+      clearBanner();
       fx = null;
       detail = null;
       shareText = '';
@@ -7386,6 +7514,7 @@ if (typeof document !== 'undefined')
       s = {
         ...MODEL.fresh(),
         onboardingRevision: 1,
+        storyRevision: 4,
         mode,
         day: 0,
         offers: [],
@@ -7428,6 +7557,34 @@ if (typeof document !== 'undefined')
       s.queue = [];
       snapshot();
       draw();
+    }
+    let bannerTimer = 0;
+    const bannerQueue = [];
+    function clearBanner() {
+      clearTimeout(bannerTimer);
+      bannerQueue.length = 0;
+      by('chat-banner').hidden = true;
+    }
+    function displayBanner() {
+      clearTimeout(bannerTimer);
+      const el = by('chat-banner'), msg = bannerQueue.shift();
+      if (!msg || masked || !ongoing()) { el.hidden = true; return; }
+      el.dataset.room = msg.room;
+      el.replaceChildren();
+      const name = document.createElement('b'), line = document.createElement('span');
+      name.textContent = msg.speaker || WORK.rooms[msg.room].short;
+      line.textContent = msg.preview || msg.text;
+      el.append(name, line);
+      el.hidden = false;
+      bannerTimer = setTimeout(displayBanner, 3500);
+    }
+    function notifyChat(msg) {
+      const el = by('chat-banner');
+      if (masked || !ongoing()) return;
+      const tail = bannerQueue[bannerQueue.length - 1];
+      if (tail?.room === msg.room) bannerQueue.pop();
+      bannerQueue.push(msg);
+      if (el.hidden) displayBanner();
     }
     function readRoom(k) {
       s.unread[k] = 0;
@@ -7474,7 +7631,10 @@ if (typeof document !== 'undefined')
         scene: s.node,
       });
       if (page === 'room' && room === k) readRoom(k);
-      else if (m.from !== 'me') s.unread[k]++;
+      else if (m.from !== 'me') {
+        s.unread[k]++;
+        if (m.type !== 'system' && m.type !== 'replace') notifyChat({ ...m, room: k });
+      }
       if (m.time) s.time = m.time;
       if (m.effects) apply(m.effects);
     }
@@ -7483,8 +7643,8 @@ if (typeof document !== 'undefined')
       s.temporary = temporary;
       s.phase = 'reading';
       s.queue = [];
-      s.batchLeft = 1;
-      s.playGroup = false;
+      clearBanner();
+      s.gesture = null;
       s.readRoomId = node().room;
       s.deadline = 0;
       s.graceUntil = 0;
@@ -7497,7 +7657,7 @@ if (typeof document !== 'undefined')
             : node().time || s.time;
       s.alarm = 43;
       s.tone = 0;
-      s.twistDue = 0;
+
 
       let tips = (node().intel || []).filter((m) => MODEL.matches(s, m.when));
       if (s.flags.betrayedXiaoque && s.day >= 5 && tips.length)
@@ -7514,6 +7674,15 @@ if (typeof document !== 'undefined')
           tipFor: i === tips.length - 1 ? id : null,
         })),
       ];
+      if (s.day === 0 && id !== 'alarm' && !s.flags.reviewTip) {
+        s.flags.reviewTip = true;
+        s.queue.unshift({ room: 'xiaoque', text: WORK.reviewTip, preview: '两周后评审：咱们四个，淘汰一个，提拔一个。' });
+      }
+      if (id === WORK.order[s.day] && WORK.morningBridge[s.day]) {
+        const line = WORK.morningBridge[s.day].find((m) => MODEL.matches(s, m.when) &&
+          (m.when?.flag !== 'caught' || (s.flags.caughtDay ?? 6) === 6));
+        s.queue.unshift({ room: 'xiaoque', historyTime: '08:55', ...line });
+      }
       if (id === 'viral' && s.flags.trashed)
         s.queue.unshift({
           room: 'group',
@@ -7549,61 +7718,46 @@ if (typeof document !== 'undefined')
     function schedule() {
       clearTimeout(timer);
       if (masked) return;
-      if (s.phase === 'twist') {
-        timer = setTimeout(
-          () => {
-            if (masked || s.phase !== 'twist') return;
-            s.phase = 'ready';
-            snapshot();
-            draw();
-          },
-          Math.max(0, s.twistDue - Date.now()),
-        );
-        return;
-      }
       if (!['reading', 'feedback'].includes(s.phase)) return;
-      timer = setTimeout(tick, s.queue[0]?.delay || (s.queue.length ? 510 : 140));
+      const m = s.queue[0];
+      const delay = !m ? 0 : groupReply(m) ? 240 : m.type === 'system' ? 420 : 520;
+      timer = setTimeout(tick, delay);
     }
-    function tick() {
-      if (masked) return;
-      const m = s.queue.shift();
-      if (m) {
-        if (['replace', 'replaceSelf'].includes(m.type)) {
-          const x = [...s.history[m.room]]
-            .reverse()
-            .find(
-              (x) =>
-                x.scene === s.node &&
-                (m.type === 'replaceSelf' ? x.from === 'me' : x.type === 'recall'),
-            );
-          if (x) {
-            x.type = 'system';
-            x.text = m.text || x.replacement;
-          }
-        } else {
-          tell(m);
-          if (m.type === 'recall') s.queue.unshift({ room: m.room, type: 'replace', delay: 750 });
-          if (m.type !== 'system' && m.from !== 'me') chime();
+    function deliver(m) {
+      if (['replace', 'replaceSelf'].includes(m.type)) {
+        const x = [...s.history[m.room]]
+          .reverse()
+          .find(
+            (x) =>
+              x.scene === s.node &&
+              (m.type === 'replaceSelf' ? x.from === 'me' : x.type === 'recall'),
+          );
+        if (x) {
+          x.type = 'system';
+          x.text = m.text || x.replacement;
         }
-        if (!m.ambientIntel) s.readRoomId = m.room || node().room;
-        s.batchLeft = Math.max(0, (s.batchLeft || 1) - 1);
-        const nextMessage = s.queue[0];
-        if (s.playGroup && !s.batchLeft && nextMessage?.room === m.room && groupReply(nextMessage))
-          s.batchLeft = packetSize();
-        if (
-          nextMessage &&
-          !nextMessage.ambientIntel &&
-          (s.batchLeft === 0 || nextMessage.room !== m.room)
-        ) {
-          s.phase = s.phase === 'reading' ? 'introHold' : 'replyHold';
-        }
-      } else if (s.phase === 'reading') {
+      } else {
+        tell(m);
+        if (m.type === 'recall') s.queue.unshift({ room: m.room, type: 'replace', delay: 750 });
+        if (m.type !== 'system' && m.from !== 'me') chime();
+      }
+    }
+    function tick(fast = false) {
+      if (masked || !['reading', 'feedback'].includes(s.phase)) return;
+      if (fast && s.queue.length && !s.queue.some((m) => (m.room || node().room) === room)) return;
+      clearTimeout(timer);
+      if (fast) {
+        let index;
+        while ((index = s.queue.findIndex((m) => (m.room || node().room) === room)) !== -1)
+          deliver(s.queue.splice(index, 1)[0]);
+      } else if (s.queue.length) deliver(s.queue.shift());
+      if (!s.queue.length && s.phase === 'reading') {
         s.phase = 'choose';
         if (node().timerSeconds) s.deadline = Date.now() + node().timerSeconds * 1000;
-      } else if (s.phase === 'feedback') {
+      } else if (!s.queue.length && s.phase === 'feedback') {
         const ending = MODEL.ending(s) || (s.next === 'voiceEnding' ? 'explode' : null);
         if (ending) s.next = 'end:' + ending;
-        s.phase = WORK.nodes[s.next] && Date.now() < s.twistDue ? 'twist' : 'ready';
+        s.phase = 'ready';
       }
 
       snapshot();
@@ -7619,43 +7773,11 @@ if (typeof document !== 'undefined')
         m.delay <= 350
       );
     }
-    function packetSize() {
-      const first = s.queue[0];
-      if (!first) return 0;
-      let size = 0;
-      for (const m of s.queue) {
-        if (size === 6 || m.room !== first.room || !groupReply(m)) break;
-        size++;
-      }
-      return Math.max(1, size);
-    }
-    function continueReading(one = false) {
-      if (masked || !['introHold', 'replyHold'].includes(s.phase) || !s.queue.length) return;
-      const incoming = s.queue[0],
-        target = incoming.room || node().room;
-      // A different chat opens only when the player asks to see that reply.
-      s.phase = s.phase === 'introHold' ? 'reading' : 'feedback';
-      s.batchLeft = one ? 1 : packetSize();
-      s.playGroup = s.batchLeft > 1;
-      page = 'room';
-      room = target;
-      readRoom(target);
-      tick();
-    }
-    function readingLabel() {
-      const m = s.queue[0];
-      if (!m) return '继续阅读';
-      if (m.from === 'me' && ['xiaoque', 'boss'].includes(m.room))
-        return '发给' + WORK.rooms[m.room].short + '：「' + m.text + '」';
-      if (m.room && m.room !== room) return '查看' + WORK.rooms[m.room].short + '的消息';
-      const n = packetSize();
-      return n > 1 ? '播放本群连发消息' : s.phase === 'introHold' ? '看下一条消息' : '看下一条回复';
-    }
     function nextLabel() {
-      if (s.next === 'box')
-        return afternoonActivity() ? '已读完，查看下午的通知' : '已读完，拆今日盲盒';
+      if (s.next === 'box' && afternoonActivity()) return '现场消息 · ' + WORK.nodes[afternoonActivity()].title;
+      if (s.next === 'box' && hasBoxes()) return '拆今日盲盒';
       if (s.next === 'audit') return '去看行政的考勤核对';
-      if (WORK.nodes[s.next]) return '查看下一幕';
+      if (WORK.nodes[s.next]) return '下一幕 · ' + (WORK.sceneNames[s.next] || WORK.nodes[s.next].title || WORK.stories[s.day]);
       if (s.next?.startsWith('end:') || s.day === 9) return '查看本局诊断书';
       return s.day === 4 ? '领取周补贴，挑天赋' : '进入' + WORK.days[s.day + 1];
     }
@@ -7697,6 +7819,7 @@ if (typeof document !== 'undefined')
       } else apply({ boss: -30 });
       flare('💥 口径穿帮', s.node === 'dual' ? '主管记下了这句' : '老板滤镜 −30');
       s.flags.caught = true;
+      s.flags.caughtDay = s.day;
       tell({ room: 'boss', text: '？' });
     }
     function makeChoice(id, label, send, extra = {}) {
@@ -7784,16 +7907,26 @@ if (typeof document !== 'undefined')
         !(c.id === 'offer' && s.mode === 'nplus')
       );
     }
-    function choose(id) {
+    function choose(id, result) {
       if (s.phase !== 'choose' || masked || page !== 'room') return;
       if (s.deadline && Date.now() >= s.deadline) {
         deadlineExpired();
         return;
       }
       if (s.node !== 'dual' && room !== node().room) return;
-      const c = options().find((x) => x.id === id);
+      let c = options().find((x) => x.id === id);
       if (!c || !allowed(c) || (node().needsVoice && !s.voiced[s.node])) return;
-      if (node().timerSeconds) s.deadline = 0;
+      if (c.gesture && !result) {
+        if (s.gesture) return;
+        s.gesture = { kind: c.gesture, choice: id, taps: 0, position: null };
+        if (c.gesture === 'elevator') s.deadline = Date.now() + 3500;
+        snapshot();
+        draw();
+        return;
+      }
+      if (s.gesture) return;
+      if (result && !result.hit) c = { ...c, ...c.miss };
+      if (node().timerSeconds || c.gesture) s.deadline = 0;
       if (s.node === 'alarm') {
         const next = c.next;
         if (next === 'voice' && s.mode === 'nplus') apply({ legal: -35 });
@@ -7878,6 +8011,7 @@ if (typeof document !== 'undefined')
         tell({
           room: dst,
           text: c.sendText,
+          ...(result?.position ? { photoPosition: result.position } : {}),
           from: c.narration ? 'system' : 'me',
           type: c.narration ? 'system' : 'text',
         });
@@ -7911,7 +8045,7 @@ if (typeof document !== 'undefined')
           : s.temporary?.card
             ? 'close'
             : c.next || node().follow || (s.node === 'field' && activeLie() ? 'audit' : 'box');
-      if (WORK.nodes[s.next]) s.twistDue = Date.now() + 1500;
+
 
       if (dst !== room) {
         room = dst;
@@ -7919,8 +8053,7 @@ if (typeof document !== 'undefined')
       }
       s.readRoomId = room;
       s.queue = replies;
-      s.batchLeft = 1;
-      s.phase = replies.length ? 'replyHold' : 'feedback';
+      s.phase = 'feedback';
       snapshot();
       draw();
       schedule();
@@ -7936,6 +8069,10 @@ if (typeof document !== 'undefined')
     }
     function deadlineExpired() {
       if (!s.deadline || masked || !ongoing()) return;
+      if (s.gesture?.kind === 'elevator') {
+        finishGesture(false);
+        return;
+      }
       if (s.node === 'dressAlert' && s.phase === 'choose') {
         apply(node().choices.find((c) => c.id === 'stayDesk').effects);
         log('愣在工位，被督导组逮个正着', true);
@@ -7965,15 +8102,28 @@ if (typeof document !== 'undefined')
       return drawn;
     }
     function afternoonActivity() {
-      // Keep any three cards already drawn in a V3 save.
+      if (s.legacyDrill && s.day === 7) return 'fireDrill';
       return s.boxDay === s.day ? null : WORK.afternoons[s.day];
+    }
+    function hasBoxes() {
+      return s.boxDay === s.day || WORK.boxDays.includes(s.day);
     }
     function freeTime() {
       const activity = afternoonActivity();
-      const start = activity ? WORK.nodes[activity].time : '15:00';
+      if (activity) {
+        enter(activity);
+        notifyChat({ room: node().room, speaker: '现场通知', text: node().title });
+        return;
+      }
+      if (!hasBoxes()) {
+        s.phase = 'ready';
+        s.next = 'close';
+        closeDay();
+        return;
+      }
+      const start = '15:00';
       if (s.time < start) s.time = start;
-      if (activity) s.offers = [];
-      else if (s.boxDay !== s.day) {
+      if (s.boxDay !== s.day) {
         const pool = WORK.boxes.map((b) => b.id).filter((id) => !s.seenCards.includes(id));
         const unseen = pool.filter((id) => !s.offerHistory.includes(id));
         const picked = sampleThree(unseen);
@@ -8008,7 +8158,7 @@ if (typeof document !== 'undefined')
       });
     }
     function next() {
-      if (!['ready', 'twist'].includes(s.phase)) return;
+      if (s.phase !== 'ready') return;
       if (s.next?.startsWith('end:')) {
         finish(s.next.slice(4));
         draw();
@@ -8028,11 +8178,15 @@ if (typeof document !== 'undefined')
       }
       if (s.next === 'close') closeDay();
     }
+    function canApply() {
+      return s.mode === 'normal' && ongoing() && !['cover', 'weekend'].includes(s.phase) &&
+        !s.gesture && s.jobDay !== s.day && s.offer < 100 && !s.next?.startsWith('end:');
+    }
     function jobPing() {
-      if (s.mode !== 'normal' || s.phase !== 'free' || s.jobDay === s.day || s.offer >= 100) return;
+      if (!canApply()) return;
       s.jobDay = s.day;
       apply({ offer: 25 });
-      log('午休投了一份简历');
+      log('偷偷投了一份简历');
       if (Math.random() < 0.3) {
         tell({ room: 'boss', text: '你这是在看岗位吗？' });
         tell({ room: 'boss', from: 'me', text: '帮 HR 看竞品薪资呢。' });
@@ -8042,6 +8196,7 @@ if (typeof document !== 'undefined')
         s.lastAction = 'HR 接受了简历，Offer 进度 +25%。';
         tell({ room: 'temp', speaker: '招聘 HR', text: '简历收到，我们约午休聊。' });
       }
+      feedback(s.lastAction);
       snapshot();
       draw();
     }
@@ -8064,7 +8219,7 @@ if (typeof document !== 'undefined')
       feedback('已放入背包 · ' + item.name);
     }
     function canSkip() {
-      return s.phase === 'choose' && s.day < 9 && node().act === 2;
+      return !s.gesture && s.phase === 'choose' && node().act === 2;
     }
     function use(id) {
       const item = WORK.items.find((x) => x.id === id);
@@ -8081,11 +8236,11 @@ if (typeof document !== 'undefined')
         });
         s.queue = [];
         clearTimeout(timer);
-        if (node().activity) {
-          s.phase = 'ready';
-          s.next = 'close';
-          goCurrent();
-        } else freeTime();
+        s.phase = 'ready';
+        s.deadline = 0;
+        s.next = node().activity || s.day === 9 ? 'close' : 'box';
+        s.readRoomId = node().room;
+        goCurrent();
         return;
       }
       snapshot();
@@ -8123,6 +8278,7 @@ if (typeof document !== 'undefined')
     }
     function nextDay() {
       s.day++;
+      s.legacyDrill = false;
       s.lastAction = '';
       s.dualAuditDone = false;
       s.exposed = false;
@@ -8234,6 +8390,12 @@ if (typeof document !== 'undefined')
       const el = by('dualclock');
       el.hidden = !s.deadline || masked;
       if (el.hidden) return;
+      if (s.gesture?.kind === 'elevator') {
+        const left = Math.max(0, s.deadline - Date.now());
+        el.textContent = '电梯关门　' + (left / 1000).toFixed(1) + ' 秒';
+        el.style.setProperty('--left', (left / 35) + '%');
+        return;
+      }
       if (node().timerSeconds) {
         const left = Math.max(0, (s.deadline - Date.now()) / 1000);
         el.textContent = '督导组到门口还有 ' + left.toFixed(1) + ' 秒';
@@ -8258,7 +8420,7 @@ if (typeof document !== 'undefined')
       }
       const tabs = [
         ['inbox', 'chat', '企聊'],
-        ['actions', 'week', afternoonActivity() ? '活动' : '盲盒'],
+        ['actions', 'week', afternoonActivity() ? '活动' : hasBoxes() ? '盲盒' : '日程'],
         ['gear', 'task', '外挂'],
         ['mine', 'book', '我的'],
       ];
@@ -8303,7 +8465,7 @@ if (typeof document !== 'undefined')
         room = null;
         draw();
       } else if (
-        ['replyHold', 'introHold', 'feedback', 'twist', 'ready'].includes(s.phase) &&
+        ['feedback', 'ready'].includes(s.phase) &&
         s.readRoomId
       )
         openRoom(s.readRoomId);
@@ -8327,7 +8489,7 @@ if (typeof document !== 'undefined')
     }
     function cover() {
       return (
-        '<div class="page mode-cover"><div class="cover-poster"><div class="cover-edition">工位生存实录　/　V3.1 公司特色篇</div>' +
+        '<div class="page mode-cover"><div class="cover-poster"><div class="cover-edition">工位生存实录　/　V4 连续剧版</div>' +
         image('mascot', 'modefish') +
         '<h2>今天也<br>不想上班<span>。</span></h2><p>十个工作日。十八个人的群。<br>今天，你打算怎么回主管？</p></div><h3>选个精神状态，打卡上班</h3>' +
         '<button class="mode normal" data-act="begin:normal"><b>试用期疯批生存</b><small>忍到怨气 80，再当全群的嘴替。</small>' +
@@ -8367,7 +8529,7 @@ if (typeof document !== 'undefined')
         '<button class="hero" data-act="current">' +
         image('mascot', 'mascot') +
         '<span class="eyeline">' +
-        (s.mode === 'nplus' ? 'N+1 · 逼退模式' : 'V3.1 · 公司特色篇') +
+        (s.mode === 'nplus' ? 'N+1 · 逼退模式' : 'V4 · 连续剧版') +
         '</span><strong>今天也不想上班</strong><small>' +
         currentLabel() +
         icon('right') +
@@ -8398,6 +8560,7 @@ if (typeof document !== 'undefined')
                   ? WORK.rooms.xiaoque
                   : WORK.rooms[k]);
           let body = esc(m.text);
+          if (m.photoPosition) body = photoBoard(m.photoPosition, false) + body;
           if (m.type === 'voice')
             body =
               '<div class="voice">' +
@@ -8440,7 +8603,7 @@ if (typeof document !== 'undefined')
           : esc(c.osText)) +
         '</span>' +
         (c.wild
-          ? '<i>🔥 发疯！</i>'
+          ? '<i>🔥 长按 1 秒</i>'
           : c.intel
             ? '<i>★ 情报解锁</i>'
             : c.tag
@@ -8493,7 +8656,7 @@ if (typeof document !== 'undefined')
           .choices.map((c) => {
             const ok = allowed(c);
             return (
-              '<button class="zone" data-choice="' +
+              '<button class="zone' + (c.wild ? ' wild' : '') + '" data-choice="' +
               c.id +
               '" ' +
               (ok ? '' : 'disabled') +
@@ -8529,19 +8692,57 @@ if (typeof document !== 'undefined')
         '" data-choice="' +
         c.id +
         '">' +
-        (c.wild ? '🔥 ' : '') +
+        (c.wild ? '🔥 长按 1 秒 · ' : '') +
         '发送到部门群</button></div>'
       );
     }
 
+    function photoBoard(pos, editable) {
+      const tag = editable ? 'button' : 'span';
+      const sticker = pos ? '<' + tag + ' class="photo-sticker placed" aria-label="水豚头像" style="left:' +
+        (pos.x * 100) + '%;top:' + (pos.y * 100) + '%">' + image('player', 'sticker-image') + '</' + tag + '>' : '';
+      return '<div class="group-photo ' + (editable ? 'editable' : 'photo-sent') + '" aria-label="部门合影"><' +
+        tag + ' class="back-row" data-spot="shade">后排树荫</' + tag + '><' + tag + ' class="front-row" data-spot="front">' +
+        image('manager', 'photo-manager') + '王主管 · 前排</' + tag + '>' + sticker + '</div>';
+    }
+    function gestureControls() {
+      const g = s.gesture;
+      if (g.kind === 'elevator') return '<div class="elevator-game"><div class="doors" aria-hidden="true" style="--closed:' +
+        (g.taps / 8) + '"><span>督导组：等一下！</span></div>' +
+        actionButton('shut', '▶|◀　狂按关门　' + g.taps + ' / 8', 'primary door-button') + '</div>';
+      return '<div class="photo-game"><b>把水豚拖进合照，再发到大群</b>' + photoBoard(g.position, true) +
+        '<div class="sticker-tray">' + (g.position ? '<small>点照片或拖动头像调整位置</small>' :
+        '<button class="photo-sticker" aria-label="拖动我的水豚头像">' + image('player', 'sticker-image') + '</button>') +
+        actionButton('sendPhoto', '发送大群', 'primary', !g.position) + '</div></div>';
+    }
+    function finishGesture(hit) {
+      const g = s.gesture;
+      if (!g || masked || s.phase !== 'choose') return;
+      s.gesture = null;
+      s.deadline = 0;
+      page = 'room';
+      room = node().room;
+      choose(g.choice, { hit, position: g.position });
+    }
+    function setPhotoPoint(x, y) {
+      const board = document.querySelector('.group-photo.editable');
+      if (!board || s.gesture?.kind !== 'photo') return;
+      const bounds = board.getBoundingClientRect(), shade = board.querySelector('.back-row').getBoundingClientRect();
+      if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) return;
+      s.gesture.position = { x: (x - bounds.left) / bounds.width, y: (y - bounds.top) / bounds.height,
+        safe: x >= shade.left && x <= shade.right && y >= shade.top && y <= shade.bottom };
+      snapshot();
+      draw();
+    }
+    function quickTools() {
+      if (!ongoing() || s.node === 'alarm' || s.gesture || ['weekend', 'free'].includes(s.phase)) return '';
+      return '<div class="quick-tools" aria-label="快捷插嘴">' +
+        actionButton('use:note', '📄 病假条' + (s.inventory.note ? ' ×' + s.inventory.note : ''), '', !s.inventory.note || !canSkip()) +
+        (s.mode === 'normal' ? actionButton('job', s.offer >= 100 ? '📱 Offer 到手' : s.jobDay === s.day ? '📱 今日已投' : '📱 偷投简历', '', !canApply()) : '') +
+        '<span class="' + (s.mad >= 80 ? 'charged' : '') + '">' + (s.mad >= 80 ? '🔥 大招就绪' : '🔥 怨气 ' + s.mad + '/80') + '</span></div>';
+    }
     function actions() {
       if (['end', 'free', 'weekend'].includes(s.phase)) return routeButton();
-      if (['introHold', 'replyHold'].includes(s.phase))
-        return (
-          actionButton('read', readingLabel(), 'primary') +
-          (packetSize() > 1 ? actionButton('readOne', '只看一条', 'secondary single-read') : '')
-        );
-      if (s.phase === 'twist') return actionButton('next', '下一幕即将送达…', 'primary', true);
       if (s.phase === 'ready') return actionButton('next', nextLabel(), 'primary');
       const dual = s.node === 'dual';
       if ((!dual && room !== node().room) || (dual && !['group', 'boss'].includes(room)))
@@ -8552,6 +8753,7 @@ if (typeof document !== 'undefined')
           (s.phase === 'reading' ? '新消息陆续送达…' : '消息已发送…') +
           '</p>'
         );
+      if (s.gesture) return gestureControls();
       if (node().needsVoice && !s.voiced[s.node])
         return '<p class="waiting">点语音条旁的「转文字」查看主管说了什么。</p>';
       if (dual && s.dualDone[room])
@@ -8637,7 +8839,7 @@ if (typeof document !== 'undefined')
         '</small></div></div><div class="chat-scroll" aria-live="polite">' +
         (history(room) || '<div class="system-msg">还没有聊天记录</div>') +
         typing +
-        '</div><div class="action-box">' +
+        '</div>' + quickTools() + '<div class="action-box">' +
         (reply
           ? '<div class="private-reply"><small>回' +
             esc(r.short) +
@@ -8712,6 +8914,7 @@ if (typeof document !== 'undefined')
     function workPage() {
       const activityId = afternoonActivity();
       const activity = WORK.nodes[activityId];
+      if (s.phase !== 'free' && !activity && !hasBoxes()) return '<div class="page">' + pageTitle('今日日程', WORK.days[s.day]) + '<div class="panel-card"><b>' + esc(WORK.stories[s.day]) + '</b></div>' + routeButton() + '</div>';
       if (s.phase !== 'free')
         return (
           '<div class="page">' +
@@ -8943,6 +9146,19 @@ if (typeof document !== 'undefined')
         .filter(([flag]) => s.flags[flag])
         .map(([, name]) => name);
     }
+    function reviewMinutes() {
+      if (s.day !== 9) return '';
+      const leaving = ['offer', 'comp', 'fired', 'hush', 'zero'].includes(s.end);
+      const promoted = s.end === 'promote' ? '你' : s.flags.betrayedXiaoque ? '莉莉' :
+        s.flags.humiliatedZhang || leaving ? '小缺' : '莉莉';
+      let record;
+      if (s.end === 'offer') record = '你递上了 Offer，主动空出一个名额。王主管把另外三人的名字从裁撤栏划掉了。';
+      else if (s.end === 'comp') record = '你拿走 N+1 协议，这一轮的减员名额用完。小缺在门口替你按住电梯。';
+      else if (leaving) record = '离岗栏里是你的工号。莉莉把签字页拍给你，小缺帮你把桌上的杯子收好。';
+      else if (s.flags.betrayedXiaoque) record = '王主管翻出那天空工位的考勤记录。小缺被列入本轮淘汰，散会时把你们的拼单群退了。';
+      else record = '莉莉亮出共享盘的版本记录。老张答不上来底稿是谁做的，淘汰栏最终填了他的名字。';
+      return record + ' 本轮核心骨干：' + promoted + '。';
+    }
     function result() {
       const e = outcome(),
         stats =
@@ -8964,7 +9180,7 @@ if (typeof document !== 'undefined')
           .join('') +
         '<p>' +
         e.text +
-        '</p><div class="totals">' +
+        '</p>' + (reviewMinutes() ? '<div class="summary"><b>季度评审纪要</b><p>' + esc(reviewMinutes()) + '</p></div>' : '') + '<div class="totals">' +
         stats.map(([k, n]) => '<div>' + n + '<b>' + s[k] + '</b></div>').join('') +
         '</div><p>存活 ' +
         realDay() +
@@ -8993,6 +9209,7 @@ if (typeof document !== 'undefined')
     let previousView = '',
       previousPage = '';
     function draw() {
+      cancelCharge();
       header();
       nav();
       const stamp = page + '-' + room + '-' + s.node + (page === 'room' ? '' : '-' + s.phase),
@@ -9047,6 +9264,7 @@ if (typeof document !== 'undefined')
         ' · 存活 ' +
         realDay() +
         ' 天\n' +
+        (reviewMinutes() ? reviewMinutes() + '\n' : '') +
         earnedBadges()
           .map((name) => name + '\n')
           .join('') +
@@ -9208,7 +9426,8 @@ if (typeof document !== 'undefined')
           s.deadline = 0;
           snapshot();
         }
-        if (s.phase === 'twist') s.twistLeft = Math.max(1, s.twistDue - Date.now());
+        cancelCharge();
+        clearBanner();
         snapshot();
         clearTimeout(timer);
         by('notice').textContent = '';
@@ -9224,11 +9443,6 @@ if (typeof document !== 'undefined')
           s.pausedGrace = 0;
           snapshot();
         }
-        if (s.twistLeft) {
-          s.twistDue = Date.now() + s.twistLeft;
-          s.twistLeft = 0;
-          snapshot();
-        }
         by('sheet').hidden = true;
         by('desk').inert = false;
         draw();
@@ -9239,20 +9453,25 @@ if (typeof document !== 'undefined')
     function dispatch(action) {
       const [key, id] = action.split(':');
       switch (key) {
+        case 'shut':
+          if (s.gesture?.kind !== 'elevator') break;
+          if (Date.now() >= s.deadline) { finishGesture(false); break; }
+          if (++s.gesture.taps >= 8) { chime(); feedback('砰！电梯门合上了'); finishGesture(true); break; }
+          snapshot();
+          by('screen').querySelector('.door-button').textContent = '▶|◀　狂按关门　' + s.gesture.taps + ' / 8';
+          by('screen').querySelector('.doors').style.setProperty('--closed', s.gesture.taps / 8);
+          break;
+        case 'sendPhoto':
+          if (s.gesture?.kind === 'photo' && s.gesture.position) finishGesture(s.gesture.position.safe);
+          break;
         case 'say':
           sendPrivateReply(id);
           break;
         case 'begin':
           if (s.phase === 'cover' && ['normal', 'nplus'].includes(id)) fresh(id);
           break;
-        case 'read':
-          continueReading();
-          break;
-        case 'readOne':
-          continueReading(true);
-          break;
         case 'activity':
-          if (s.phase === 'free' && afternoonActivity()) enter(afternoonActivity());
+          if (s.phase === 'free') freeTime();
           break;
         case 'readback':
           if (s.phase === 'free') {
@@ -9329,10 +9548,16 @@ if (typeof document !== 'undefined')
     }
 
     document.addEventListener('click', (event) => {
+      if (suppressPointerClick && event.detail) return;
       if (masked) {
         if (by('sheet').contains(event.target)) mask();
         return;
       }
+      if (event.target.closest('.chat-scroll') && !event.target.closest('button, .bubble, .sender, img') && ['reading', 'feedback'].includes(s.phase)) {
+        tick(true);
+        return;
+      }
+      if (s.gesture?.kind === 'photo' && event.target.matches('.group-photo.editable')) { setPhotoPoint(event.clientX, event.clientY); return; }
       const target = event.target.closest('button');
       if (!target || target.disabled) return;
       const d = target.dataset;
@@ -9348,8 +9573,23 @@ if (typeof document !== 'undefined')
         draw();
         return;
       }
+      if (target.matches('[data-choice].wild')) {
+        if (event.detail === 0) {
+          if (keyboardChoice === target && Date.now() < keyboardUntil) { keyboardChoice = null; choose(d.choice); }
+          else { keyboardChoice = target; keyboardUntil = Date.now() + 2500; feedback('再按一次确认发疯'); }
+        } else feedback('按住 1 秒，蓄满后松手');
+        return;
+      }
+      if (d.spot) {
+        const bounds = target.getBoundingClientRect();
+        setPhotoPoint(event.detail ? event.clientX : bounds.left + bounds.width / 2, event.detail ? event.clientY : bounds.top + bounds.height / 2);
+        return;
+      }
       if (d.act) dispatch(d.act);
-      else if (d.room) openRoom(d.room);
+      else if (d.room) {
+        if (target.id === 'chat-banner') displayBanner();
+        openRoom(d.room);
+      }
       else if (d.tab) {
         page = d.tab;
         room = null;
@@ -9389,6 +9629,61 @@ if (typeof document !== 'undefined')
       for (const selector of ['.alarm-read', '.alarm-confirm'])
         document.querySelector(selector).replaceWith(scratch.querySelector(selector));
     });
+    let suppressPointerClick = false, charge = null, photoDrag = null, keyboardChoice = null, keyboardUntil = 0;
+    function cancelCharge() {
+      if (!charge) return;
+      clearTimeout(charge.warm);
+      clearTimeout(charge.full);
+      charge.button.classList.remove('charging');
+      charge.button.removeAttribute('data-charge-label');
+      document.querySelector('.phone').classList.remove('charging-phone', 'charge-peak');
+      charge = null;
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (masked || !e.isPrimary || e.button !== 0) return;
+      const button = e.target.closest('[data-choice].wild:not(:disabled)');
+      if (button && !s.gesture && s.phase === 'choose') {
+        cancelCharge();
+        audioReady();
+        button.setPointerCapture(e.pointerId);
+        button.classList.add('charging');
+        button.dataset.chargeLabel = '蓄力中…';
+        document.querySelector('.phone').classList.add('charging-phone');
+        charge = { button, pointer: e.pointerId, start: Date.now(),
+          warm: setTimeout(() => { button.dataset.chargeLabel = '忍无可忍…'; }, 500),
+          full: setTimeout(() => { button.dataset.chargeLabel = '掀桌！松手发送'; document.querySelector('.phone').classList.add('charge-peak'); }, 1000) };
+        return;
+      }
+      const sticker = e.target.closest('button.photo-sticker');
+      if (sticker && s.gesture?.kind === 'photo') {
+        e.preventDefault();
+        sticker.setPointerCapture(e.pointerId);
+        document.body.insertAdjacentHTML('beforeend', image('player', 'sticker-ghost'));
+        photoDrag = { pointer: e.pointerId, ghost: document.body.lastElementChild };
+        movePhoto(e);
+      }
+    });
+    function movePhoto(e) {
+      if (photoDrag?.pointer !== e.pointerId) return;
+      photoDrag.ghost.style.left = e.clientX + 'px';
+      photoDrag.ghost.style.top = e.clientY + 'px';
+    }
+    function releaseGesture(e) {
+      if (photoDrag?.pointer === e.pointerId) {
+        photoDrag.ghost.remove();
+        photoDrag = null;
+        if (e.type === 'pointerup' && !masked) setPhotoPoint(e.clientX, e.clientY);
+      }
+      if (charge?.pointer !== e.pointerId) return;
+      const { button, start } = charge;
+      const bounds = button.getBoundingClientRect();
+      const valid = e.type === 'pointerup' && button.isConnected && Date.now() - start >= 1000 &&
+        e.clientX >= bounds.left && e.clientX <= bounds.right && e.clientY >= bounds.top && e.clientY <= bounds.bottom;
+      cancelCharge();
+      if (valid) { suppressPointerClick = true; setTimeout(() => { suppressPointerClick = false; }, 0); chime(); navigator.vibrate?.(45); choose(button.dataset.choice); }
+    }
+    document.addEventListener('pointermove', movePhoto);
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) document.addEventListener(name, releaseGesture);
     function positionDrag(e) {
       const zone = document.elementFromPoint(e.clientX, e.clientY)?.closest('.zone:not(:disabled)');
       if (drag.zone !== zone) {
@@ -9420,7 +9715,10 @@ if (typeof document !== 'undefined')
       drag.zone?.classList.remove('over');
       drag.ghost.remove();
       drag = null;
-      if (id && e.type === 'pointerup' && !masked) choose(id);
+      if (id && e.type === 'pointerup' && !masked) {
+        if (options().find((c) => c.id === id)?.wild) feedback('按住发疯选项 1 秒再松手');
+        else choose(id);
+      }
     }
     document.addEventListener('pointerup', release);
     document.addEventListener('pointercancel', release);
@@ -9433,18 +9731,33 @@ if (typeof document !== 'undefined')
         const card = WORK.boxes.find((b) => b.id === s.node);
         if (card) s.temporary.choices = card.choices;
       }
-      if (s.twistLeft) {
-        s.twistDue = Date.now() + s.twistLeft;
-        s.twistLeft = 0;
+      if (s.storyRevision !== 4) {
+        // A V3.1 player who already received Wednesday's drill invitation can still open it.
+        s.legacyDrill = s.day === 7 && s.phase === 'free' && s.boxDay !== s.day && !s.offers.length;
+        for (const [scene, id] of [['bagCheck','standup'], ['bagCheck','blameZhang'], ['bathroom','pigeons'],
+          ['field','nomoney'], ['wrongChat','votes']]) {
+          const choice = WORK.nodes[scene].choices.find((c) => c.id === id);
+          if (s.log.some((entry) => entry.action === choice.label)) s.flags[choice.effects.flags[0]] = true;
+        }
+        s.storyRevision = 4;
       }
+      // Older saves may be paused between individual bubbles or between acts.
+      if (s.phase === 'introHold') s.phase = 'reading';
+      if (s.phase === 'replyHold') s.phase = 'feedback';
+      if (s.phase === 'twist') s.phase = 'ready';
       if (s.pausedTime) {
         s.deadline = Date.now() + s.pausedTime;
         s.graceUntil = Date.now() + (s.pausedGrace || 0);
         s.pausedTime = 0;
         s.pausedGrace = 0;
       }
+      if (s.phase === 'free' && s.boxDay !== s.day && !s.offers.length && !afternoonActivity()) {
+        s.phase = 'ready';
+        s.next = 'box';
+        s.readRoomId = node().room;
+      }
       if (s.end) page = 'result';
-      else if (['replyHold', 'introHold', 'feedback', 'twist', 'ready'].includes(s.phase)) {
+      else if (['feedback', 'ready'].includes(s.phase)) {
         page = 'room';
         room = s.readRoomId || node().room;
         readRoom(room);
